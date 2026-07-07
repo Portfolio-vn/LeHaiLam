@@ -67,15 +67,6 @@ const EVENTS = {
     time: '2025–2026',
     desc: `<p>Academic certificate gallery and achievement evidence.</p>`,
     media: [
-      { type:'image', label:'Academic Certificate 1', path: BASE.awards + '/z7681485919582_3e02121eaecf6c75262abb73999cd86b.jpg' },
-      { type:'image', label:'Academic Certificate 2', path: BASE.awards + '/z7681485928623_b66e8842fc587a33d64855ec7eab8b81.jpg' },
-      { type:'image', label:'Academic Certificate 3', path: BASE.awards + '/z7681485930882_23d98fed0023c3d3621fcf1d3818c75f.jpg' },
-      { type:'image', label:'Academic Certificate 4', path: BASE.awards + '/z7681485939966_5762c844e5b578d3a8b421c31a5edd67.jpg' },
-      { type:'image', label:'Academic Certificate 5', path: BASE.awards + '/z7681485940115_0fe9c7530e541bae8887a515d010f121.jpg' },
-      { type:'image', label:'Academic Certificate 6', path: BASE.awards + '/z7681485946326_388d2288959bf652e9cf7e7876f8d951.jpg' },
-      { type:'image', label:'Academic Certificate 7', path: BASE.awards + '/z7681485947922_b144502256f23c01a8669f080500f8c5.jpg' },
-      { type:'image', label:'Academic Certificate 8', path: BASE.awards + '/z7681485948476_2a2ee007c9857d0732ebeecb5cf326a5.jpg' },
-      { type:'image', label:'Academic Certificate 9', path: BASE.awards + '/z7681486000033_1cb141b5c7230eb928bb1456881756ad.jpg' }
     ]
   },
   vex: {
@@ -85,7 +76,7 @@ const EVENTS = {
     time: '2025–2026',
     desc: `<p>Served as Chassis Captain and Mechanical Lead, directing the physical engineering phase of the competition robot. Responsibilities included prototyping, structural testing, weight balancing, and mechanical troubleshooting.</p>
            <p><strong>Results:</strong> Innovate Award in the Northern regional qualifier, Judge Award, National Semi-finalist, Silver Award and Special Teamwork Award at Hong Kong University MeckUp Challenge.</p>`,
-    media: [{ type:'image', label:'Certificate Screenshot', path: BASE.awards + '/Screenshot 2026-04-01 205218.png' }]
+    media: []
   },
   steams: {
     cat: 'Leadership / Club',
