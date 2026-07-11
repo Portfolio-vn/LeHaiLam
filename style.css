@@ -96,3 +96,10 @@ a{color:inherit}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacin
 
 @media (max-width:1050px){.side-nav{display:none}.hero{padding-left:0}.hero-grid,.project-feature,.project-hero-grid,.two-col{grid-template-columns:1fr}.award-timeline,.leadership-grid{grid-template-columns:repeat(2,1fr)}.skills-grid,.docs-grid{grid-template-columns:repeat(2,1fr)}.arch-grid{grid-template-columns:repeat(3,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.section{padding:76px 0}.hero h1{font-size:4rem}.metric-grid,.award-timeline,.skills-grid,.leadership-grid,.arch-grid,.docs-grid,.contact-grid,.gallery-grid{grid-template-columns:1fr}.activity-row{display:block}.activity-row span{display:block;text-align:left;margin-top:8px}.top-bar{position:relative;display:block}.top-bar nav{margin-top:14px;flex-wrap:wrap}.project-feature{padding:24px}.footer-inner{display:block}.portrait-card{min-height:320px}.activities-grid{grid-template-columns:1fr}}
+
+
+/* FIX: side-nav no longer overlaps content — reserve left gutter for the fixed menu on desktop */
+@media (min-width:1051px){
+  main, footer{padding-left:122px}
+  .hero{padding-left:0}
+}
