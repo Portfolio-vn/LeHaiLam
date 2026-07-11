@@ -100,6 +100,6 @@ a{color:inherit}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacin
 
 /* FIX: side-nav no longer overlaps content — reserve left gutter for the fixed menu on desktop */
 @media (min-width:1051px){
-  main, footer{padding-left:122px}
-  .hero{padding-left:0}
+  .home-page main, .home-page footer{padding-left:122px}
+  .home-page .hero{padding-left:0}
 }
