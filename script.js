@@ -11,8 +11,24 @@ const BASE = {
   sensorDocs: '2. Hoạt động ngoại khóa/a. Sản phẩm cá nhân_ Mạch đo nước/Tài liệu điện tử/Thiết kế mạch in',
   sensorVideo: '2. Hoạt động ngoại khóa/a. Sản phẩm cá nhân_ Mạch đo nước/Video thuyết trình',
   icpc:     '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/ICPC 2026',
-  inova:    '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/INOVA 2025'
+  inova:    '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/INOVA 2025',
+  vex:      '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/VEX ROBOTICS V5',
+  meckup:   '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/MECK UP CHALLENGE 2026',
+  hsg:      '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/HSG THÀNH PHỐ',
+  steams:   '2. Hoạt động ngoại khóa/d. Hoạt động khác/STEAMS',
+  speakerTeach: '2. Hoạt động ngoại khóa/d. Hoạt động khác/DIỄN GIẢ KHÁCH MỜI & GIẢNG DẠY',
+  redJourney: '2. Hoạt động ngoại khóa/d. Hoạt động khác/HÀNH TRÌNH ĐỎ GIAO LƯU THANH NIÊN VIỆT - TRUNG',
+  vnLetter: '2. Hoạt động ngoại khóa/d. Hoạt động khác/ĐẠI DIỆN THANH NIÊN VIỆT NAM VIẾT THƯ GỬI TBT TQ TẬP CẬN BÌNH'
 };
+
+// Real certificate/photo images used in the Academic Certificates & Awards Gallery
+const ACAD_GALLERY = [
+  { path: BASE.inova + '/INOVA 2025.png', caption: 'Gold Medal — INOVA Croatia 2025' },
+  { path: BASE.hsg + '/HSG TIENG TRUNG.png', caption: 'Third Prize — Hanoi City HSG Chinese Olympiad' },
+  { path: BASE.vex + '/CERTIFICATES/NORTHERN QUALIFICATION.png', caption: 'Innovate Award — VEX V5 Northern Qualifier' },
+  { path: BASE.meckup + '/CERTIFICATES/SILVER AWARD.png', caption: 'Silver Award — HKU MeckUP Quest 2025–2026' },
+  { path: BASE.steams + '/STEAM CERT.png', caption: 'President — STEAMS Club' }
+];
 
 const EVENTS = {
   sensor: {
@@ -30,9 +46,6 @@ const EVENTS = {
       { type:'pdf',   label:'Presentation Slides (PDF)',   path: BASE.sensorVideo + '/638413705145041321_copy.pdf' },
       { type:'image', label:'PCB 2D Layout',               path: BASE.sensorDocs + '/2D mạch đo nước HL.png' },
       { type:'image', label:'PCB 3D Render',               path: BASE.sensorDocs + '/3D mạch đo nước HL.png' },
-      { type:'pdf',   label:'SPCN_Hai_Lam.pdf',            path: BASE.sensorDocs + '/SPCN_Hai_Lam.pdf' },
-      { type:'pdf',   label:'SPCN_Hai_Lam1.pdf',           path: BASE.sensorDocs + '/SPCN_Hai_Lam1.pdf' },
-      { type:'pdf',   label:'SPCN_Hai_Lam108.pdf',         path: BASE.sensorDocs + '/SPCN_Hai_Lam108.pdf' },
       { type:'image', label:'Classroom Work 1',            path: BASE.sensorImgs + '/z7158101293315_96d463fceea724faece941f008f82a92.jpg' },
       { type:'image', label:'Classroom Work 2',            path: BASE.sensorImgs + '/z7172406543658_72006c7eca6f5016dd2b94bfce67feea.jpg' },
       { type:'image', label:'Classroom Work 3',            path: BASE.sensorImgs + '/z7355963732464_55c04169bdcfbb652ff1775d2bbb37c3.jpg' },
@@ -44,10 +57,13 @@ const EVENTS = {
   inova: {
     cat: 'International Award',
     title: 'Gold Medal — INOVA Croatia 2025',
-    org: 'International Invention Exhibition INOVA · Croatia',
+    org: '49th International Invention Show INOVA · Zagreb, Croatia',
     time: '2025',
-    desc: `<p>Achieved a Gold Medal at INOVA Croatia 2025 with the project <strong>Smart Railway Safety Monitoring System</strong>.</p>`,
-    media: [{ type:'pdf', label:'INOVA 2025 Certificate', path: BASE.inova + '/INOVA 2025.pdf' }]
+    desc: `<p>Achieved a Gold Medal at the 49th International Invention Show (INOVA) 2025 in Zagreb, Croatia, with the project <strong>ECO SMART RAIL TRANSIT — AI-based Railway Safety Monitoring System</strong> (title as printed on the official certificate).</p>`,
+    media: [
+      { type:'image', label:'INOVA 2025 Gold Medal Certificate', path: BASE.inova + '/INOVA 2025.png' },
+      { type:'pdf',   label:'INOVA 2025 Certificate (PDF)',      path: BASE.inova + '/INOVA 2025.pdf' }
+    ]
   },
   icpc: {
     cat: 'International Award',
@@ -75,8 +91,21 @@ const EVENTS = {
     org: 'Hanoi-Amsterdam High School · VEX Robotics V5',
     time: '2025–2026',
     desc: `<p>Served as Chassis Captain and Mechanical Lead, directing the physical engineering phase of the competition robot. Responsibilities included prototyping, structural testing, weight balancing, and mechanical troubleshooting.</p>
-           <p><strong>Results:</strong> Innovate Award in the Northern regional qualifier, Judge Award, National Semi-finalist, Silver Award and Special Teamwork Award at Hong Kong University MeckUp Challenge.</p>`,
-    media: []
+           <p><strong>Results:</strong> Innovate Award in the Northern regional qualifier, Judges Award at the VEX Robotics Vietnam National Championship 2026, and Silver Award &amp; Teamwork Award at the HKU MeckUP Quest 2025–2026 (Hong Kong).</p>`,
+    media: [
+      { type:'image', label:'Innovate Award — Northern Qualifier', path: BASE.vex + '/CERTIFICATES/NORTHERN QUALIFICATION.png' },
+      { type:'pdf',   label:'Innovate Award — Northern Qualifier (PDF)', path: BASE.vex + '/CERTIFICATES/NORTHERN QUALIFICATION.pdf' },
+      { type:'pdf',   label:'Judges Award — National Championship 2026', path: BASE.vex + '/CERTIFICATES/NATIONALS.pdf' },
+      { type:'image', label:'Team 24751A — VEX V5 Photo 1', path: BASE.vex + '/PHOTOS/1787420322534_204230131191211685_5943871399297490700_c686d7ec21f50aa4c04dbd92639a3953.jpg' },
+      { type:'image', label:'Team 24751A — VEX V5 Photo 2', path: BASE.vex + '/PHOTOS/615462138_1201975212126657_4920746659299031680_n.jpg' },
+      { type:'image', label:'Team 24751A — VEX V5 Photo 3', path: BASE.vex + '/PHOTOS/616262241_1308400337974258_7621555536625752704_n.jpg' },
+      { type:'image', label:'HKU MeckUP Quest — Silver Award', path: BASE.meckup + '/CERTIFICATES/SILVER AWARD.png' },
+      { type:'pdf',   label:'HKU MeckUP Quest — Teamwork Award', path: BASE.meckup + '/CERTIFICATES/TEAMWORK AWARD.pdf' },
+      { type:'pdf',   label:'HKU MeckUP Quest — Participation Certificate', path: BASE.meckup + '/CERTIFICATES/PARTICIPATION.pdf' },
+      { type:'image', label:'HKU MeckUP Quest — Photo 1', path: BASE.meckup + '/PHOTOS/1787421430836_204230131191211685_5943871399297490700_7f339a98fc828d2fdd2b3e6509d40459.jpg' },
+      { type:'image', label:'HKU MeckUP Quest — Photo 2', path: BASE.meckup + '/PHOTOS/1787418470633_204230131191211685_5943871399297490700_e12bafeefc703dd3eb9811b529c6d1c4.jpg' },
+      { type:'image', label:'HKU MeckUP Quest — Trophy', path: BASE.meckup + '/PHOTOS/TROPHY.jpg' }
+    ]
   },
   steams: {
     cat: 'Leadership / Club',
@@ -84,7 +113,11 @@ const EVENTS = {
     org: 'Hanoi-Amsterdam High School',
     time: '2025',
     desc: `<p>Led STEAMS Club activities, coordinated members, and supported a culture of practical science, engineering, and peer learning at school.</p>`,
-    media: []
+    media: [
+      { type:'image', label:'STEAMS Club President Certificate', path: BASE.steams + '/STEAM CERT.png' },
+      { type:'pdf',   label:'STEAMS Club President Certificate (PDF)', path: BASE.steams + '/STEAM CERT.pdf' },
+      { type:'image', label:'STEAMS Club Activity Photo', path: BASE.steams + '/1787421278190_204230131191211685_5943871399297490700_8178456a9ab55bd6a9e6f21af7d5fbe9.jpg' }
+    ]
   },
   film: {
     cat: 'Arts / Creative',
@@ -101,7 +134,9 @@ const EVENTS = {
     org: "MASKA\'25 · Pandorams 2025",
     time: '2025',
     desc: `<p>Invited as a mathematics speaker and mentor to share academic strategies, exam preparation, and problem-solving methods with younger students.</p>`,
-    media: []
+    media: [
+      { type:'pdf', label:"Speaker Certificate — MASKA'25", path: BASE.speakerTeach + "/Diễn giả Maska'25.pdf" }
+    ]
   },
   teach: {
     cat: 'Community / Volunteer',
@@ -109,7 +144,9 @@ const EVENTS = {
     org: 'Luong Son, Phu Tho Province',
     time: '2025',
     desc: `<p>Organized and delivered a technology outreach program introducing Robotics and AI to students at Nhuan Trach Primary & Secondary School.</p>`,
-    media: []
+    media: [
+      { type:'image', label:'Teaching Robotics — Phu Tho, 2025', path: BASE.speakerTeach + '/Dạy robotic - Phú Thọ - 2025.jpg' }
+    ]
   },
   youth: {
     cat: 'Community / Organization',
@@ -118,6 +155,52 @@ const EVENTS = {
     time: '2025',
     desc: `<p>Participated in school-level organization work and logistics for social projects, including The 1% Fund.</p>`,
     media: []
+  },
+  astro: {
+    cat: 'Teaching / STEM Outreach',
+    title: 'Head of Teaching Department — Astrotales: Atheris',
+    org: 'Amstronomy Astronomy Club · Hanoi-Amsterdam High School',
+    time: '2025',
+    desc: `<p>Served as Head of the Teaching Room for the Astrotales: Atheris astronomy fair, and as a Member of Expertise in the Content Department of Amstronomy Club, helping translate scientific ideas into accessible activities for participants.</p>`,
+    media: [
+      { type:'pdf', label:"Leader of Teaching's Room — Astrotales'25", path: BASE.speakerTeach + "/Leader of Teaching's Room in Astrotales'25 (Amstronomy Club).pdf" },
+      { type:'pdf', label:'Member of Expertise — Content Department', path: BASE.speakerTeach + '/Member of Expertise - Content Department (Amstronomy Club).pdf' }
+    ]
+  },
+  redjourney: {
+    cat: 'Exchange',
+    title: 'Red Journey — Guangxi, China',
+    org: 'Hanoi-Amsterdam Student Representative · Guangxi Normal University',
+    time: 'January 2026',
+    desc: `<p>Selected as one of the student representatives of Hanoi-Amsterdam for the “Hành trình đỏ” (Red Journey) study exchange program in Guangxi, China, joining the school delegation and representing the Chinese-specialization student community.</p>`,
+    media: [
+      { type:'pdf',   label:'Certificate of Participation — Red Journey', path: BASE.redJourney + '/Giấy chứng nhận tham gia Hành Trình Đỏ.pdf' },
+      { type:'image', label:'Red Journey — Photo 1', path: BASE.redJourney + '/1787429190288_204230131191211685_5943871399297490700_e7252171b03df7850e1f27925e811250.jpg' },
+      { type:'image', label:'Red Journey — Photo 2', path: BASE.redJourney + '/1787428784813_204230131191211685_5943871399297490700_ad1279a967b554464dd5064ef0604484.jpg' },
+      { type:'image', label:'Red Journey — Photo 3', path: BASE.redJourney + '/1787429366040_204230131191211685_5943871399297490700_ffc535bbdd0cb96b6421481173090386.jpg' },
+      { type:'image', label:'Red Journey — Photo 4', path: BASE.redJourney + '/1787428728900_204230131191211685_5943871399297490700_2d6c3fc1301900d045684dfde355f9d3.jpg' }
+    ]
+  },
+  vnletter: {
+    cat: 'Exchange',
+    title: 'Vietnam Student Representative Letter',
+    org: 'Hanoi-Amsterdam & Foreign Language Specialized School Student Group',
+    time: '2026',
+    desc: `<p>One of the Hanoi-Amsterdam and FLSS Chinese-major students who co-signed a handwritten letter shared during the Việt–Trung youth exchange, which received a written reply of thanks from the Chinese Embassy in Vietnam on behalf of the two countries' leaders.</p>`,
+    media: [
+      { type:'pdf',   label:'Embassy Thank-You Letter (Công hàm)', path: BASE.vnLetter + '/Công hàm cảm ơn ĐSQ TQ 4.2026_1.pdf' },
+      { type:'image', label:'Letter-writing Activity — Photo', path: BASE.vnLetter + '/1787421091664_204230131191211685_5943871399297490700_195f5769a9404de04b73aeb715affedd.jpg' }
+    ]
+  },
+  chinese: {
+    cat: 'Academic Evidence',
+    title: 'HSK5 & Hanoi Chinese Olympiad',
+    org: 'Hanoi Department of Education and Training',
+    time: '2025–2026',
+    desc: `<p>HSK5 Chinese proficiency certificate and Third Prize in the Hanoi city-level Grade 12 "Học sinh giỏi" competition, Chinese subject (Quyết định số 2522/QĐ-SGDĐT, 10/10/2025).</p>`,
+    media: [
+      { type:'image', label:'Third Prize — Hanoi HSG Chinese Olympiad 2025–2026', path: BASE.hsg + '/HSG TIENG TRUNG.png' }
+    ]
   }
 };
 
@@ -184,6 +267,14 @@ initSensorSimulator();
 
 // Academic certificates gallery — same gallery behavior as the previous version
 function initAcademicGallery(){
+  const wrapper = document.getElementById('acadGallery');
+  if(wrapper && !wrapper.children.length){
+    wrapper.innerHTML = ACAD_GALLERY.map(item => `
+      <div class="swiper-slide">
+        <img src="${item.path}" alt="${item.caption}" onclick="openFullImg('${item.path}','${item.caption}')">
+        <div class="gallery-caption">${item.caption}</div>
+      </div>`).join('');
+  }
   if(typeof Swiper === 'undefined') return;
   const gallery = document.querySelector('.acad-swiper');
   if(!gallery) return;
