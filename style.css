@@ -104,3 +104,10 @@ a{color:inherit}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacin
   .home-page main, .home-page footer{padding-left:122px}
   .home-page .hero{padding-left:0}
 }
+
+/* Awards: 5 cards on desktop — 3 on top, 2 centered below */
+@media (min-width:1051px){
+  .award-timeline{grid-template-columns:repeat(6,1fr)}
+  .timeline-card{grid-column:span 2}
+  .timeline-card:nth-child(4){grid-column:2 / span 2}
+}

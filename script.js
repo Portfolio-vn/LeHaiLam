@@ -12,6 +12,7 @@ const BASE = {
   sensorVideo: '2. Hoạt động ngoại khóa/a. Sản phẩm cá nhân_ Mạch đo nước/Video thuyết trình',
   icpc:     '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/ICPC 2026',
   inova:    '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/INOVA 2025',
+  crest:    '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/CREST AWARDS 2026',
   vex:      '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/VEX ROBOTICS V5',
   meckup:   '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/MECK UP CHALLENGE 2026',
   hsg:      '2. Hoạt động ngoại khóa/c. Giải thưởng thành tích/HSG THÀNH PHỐ',
@@ -24,6 +25,7 @@ const BASE = {
 // Real certificate/photo images used in the Academic Certificates & Awards Gallery
 const ACAD_GALLERY = [
   { path: BASE.inova + '/INOVA 2025.png', caption: 'Gold Medal — INOVA Croatia 2025' },
+  { path: BASE.crest + '/CREST GOLD AWARD.png', caption: 'Gold CREST Award — British Science Association 2026' },
   { path: BASE.hsg + '/HSG TIENG TRUNG.png', caption: 'Third Prize — Hanoi City HSG Chinese Olympiad' },
   { path: BASE.vex + '/CERTIFICATES/NORTHERN QUALIFICATION.png', caption: 'Innovate Award — VEX V5 Northern Qualifier' },
   { path: BASE.meckup + '/CERTIFICATES/SILVER AWARD.png', caption: 'Silver Award — HKU MeckUP Quest 2025–2026' },
@@ -74,6 +76,17 @@ const EVENTS = {
     media: [
       { type:'image', label:'ICPC 2026 — Photo 1', path: BASE.icpc + '/z7448984125677_8cc65d978f8656a35e606278ece8a604.jpg' },
       { type:'image', label:'ICPC 2026 — Photo 2', path: BASE.icpc + '/z7681485913395_608758126b6f534c6049d26321717b54.jpg' }
+    ]
+  },
+  crest: {
+    cat: 'International Award',
+    title: 'Gold CREST Award 2026',
+    org: 'British Science Association · United Kingdom',
+    time: 'October 2026',
+    desc: `<p>Awarded a Gold CREST Award by the British Science Association for the project <strong>Cross-Track Aided PID for Water Rescue Robots in Inland Vietnam</strong>.</p>`,
+    media: [
+      { type:'image', label:'Gold CREST Award Certificate',       path: BASE.crest + '/CREST GOLD AWARD.png' },
+      { type:'pdf',   label:'Gold CREST Award Certificate (PDF)', path: BASE.crest + '/CREST GOLD AWARD.pdf' }
     ]
   },
   academic_awards: {

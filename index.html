@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body class="home-page">
   <div class="grain"></div>
@@ -52,14 +52,14 @@
         <div class="hero-panel reveal">
           <div class="portrait-card">
             <div class="portrait-orbit"></div>
-            <img class="portrait-photo" src="assets/img/avatar.jpg" alt="Lê Hải Lâm">
+            <img class="portrait-photo" src="assets/img/avatar.jpg?v=2" alt="Lê Hải Lâm">
             <div class="portrait-meta">
               <h2>Lê Hải Lâm</h2>
               <p>Grade 11 · Chinese Specialization</p>
             </div>
           </div>
           <div class="metric-grid">
-            <div class="metric"><span>1540</span><small>SAT Score</small></div>
+            <div class="metric"><span>1600</span><small>SAT Score</small></div>
             <div class="metric"><span>HSK5</span><small>Chinese Certificate</small></div>
             <div class="metric"><span>Gold</span><small>INOVA Croatia 2025</small></div>
             <div class="metric"><span>Gold</span><small>ICPC Korea 2026</small></div>
@@ -109,6 +109,12 @@
             <span class="timeline-year">2026</span>
             <h3>Gold Medal — ICPC Korea 2026</h3>
             <p>Algorithmic thinking, teamwork, and programming performance in an international setting.</p>
+            <button class="mini-link">Open evidence <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="timeline-card reveal" onclick="openModal('crest')">
+            <span class="timeline-year">2026</span>
+            <h3>Gold CREST Award — British Science Association</h3>
+            <p>Cross-Track Aided PID for Water Rescue Robots in Inland Vietnam.</p>
             <button class="mini-link">Open evidence <i class="fa-solid fa-arrow-right"></i></button>
           </article>
           <article class="timeline-card reveal" onclick="openModal('vex')">
@@ -418,6 +424,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
