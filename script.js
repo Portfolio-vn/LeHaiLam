@@ -282,8 +282,9 @@ initSensorSimulator();
 function initAcademicGallery(){
   const wrapper = document.getElementById('acadGallery');
   if(wrapper && !wrapper.children.length){
-    wrapper.innerHTML = ACAD_GALLERY.map(item => `
-      <div class="swiper-slide">
+    // Render the list twice: Swiper's loop needs spare slides to fill both sides
+    wrapper.innerHTML = [...ACAD_GALLERY, ...ACAD_GALLERY].map((item, i) => `
+      <div class="swiper-slide"${i >= ACAD_GALLERY.length ? ' data-dup' : ''}>
         <img src="${item.path}" alt="${item.caption}" onclick="openFullImg('${item.path}','${item.caption}')">
         <div class="gallery-caption">${item.caption}</div>
       </div>`).join('');
@@ -291,6 +292,10 @@ function initAcademicGallery(){
   if(typeof Swiper === 'undefined') return;
   const gallery = document.querySelector('.acad-swiper');
   if(!gallery) return;
+  // One bullet per certificate, ignoring the duplicated slides
+  const count = ACAD_GALLERY.length;
+  const syncBullets = sw => sw.pagination.bullets.forEach((b, i) =>
+    b.classList.toggle('swiper-pagination-bullet-active', i === sw.realIndex % count));
   new Swiper('.acad-swiper', {
     effect: 'coverflow',
     grabCursor: true,
@@ -298,7 +303,12 @@ function initAcademicGallery(){
     slidesPerView: 'auto',
     loop: true,
     coverflowEffect: { rotate: 10, stretch: 0, depth: 120, modifier: 1.4, slideShadows: false },
-    pagination: { el: '.acad-swiper .swiper-pagination', clickable: true },
+    pagination: {
+      el: '.acad-swiper .swiper-pagination',
+      clickable: true,
+      renderBullet: (i, cls) => `<span class="${cls}"${i >= count ? ' style="display:none"' : ''}></span>`
+    },
+    on: { paginationUpdate: syncBullets },
     navigation: { nextEl: '.acad-swiper .swiper-button-next', prevEl: '.acad-swiper .swiper-button-prev' },
     keyboard: { enabled: true }
   });
@@ -433,7 +443,7 @@ function openFullImg(src, caption){
     lbList = fromModal;
     lbIndex = found;
   }else{
-    const galleryImgs = [...document.querySelectorAll('.acad-swiper img, .gallery-grid img')];
+    const galleryImgs = [...document.querySelectorAll('.acad-swiper .swiper-slide:not([data-dup]) img, .gallery-grid img')];
     lbList = galleryImgs.map(img=>({src:img.getAttribute('src'), caption:img.getAttribute('alt') || ''}));
     lbIndex = Math.max(0, lbList.findIndex(x => x.src === src || src.endsWith(x.src)));
     if(!lbList.length) lbList = [{src, caption}];
